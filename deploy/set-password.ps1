@@ -7,7 +7,7 @@
 param(
     [string]$User = 'echo',
     [string]$Password,
-    [string]$NginxHome = 'C:\nginx'
+    [string]$NginxHome = (Join-Path $HOME 'nginx')
 )
 
 $ErrorActionPreference = 'Stop'

@@ -13,7 +13,9 @@ browser :8080
 ## Prerequisites
 
 - nginx for Windows: <https://nginx.org/en/download.html> (stable zip). Extract it to
-  `C:\nginx` so `C:\nginx\nginx.exe` exists. Another location works: pass `-NginxHome`.
+  a folder named `nginx` in your home folder, so `$HOME\nginx\nginx.exe` exists. Another
+  location works: pass `-NginxHome`.
+- The path of this project in `nginx.conf`: change the `root` line to your own `web/dist` folder.
 - Node 22.12+ and the usual `web/` dependencies.
 - The `echo-env` conda env, ready to run the API.
 
@@ -29,20 +31,19 @@ conda activate echo-env
 cd ..\api
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 
-# 3. Set the login nginx will ask for (once, and whenever you want to change it).
+# 3. Go back to the repo root. The login is off; to use one, see "Login" below.
 cd ..
-.\deploy\set-password.ps1
 
 # 4. Start nginx (another terminal, from the repo root).
 .\deploy\start-nginx.ps1
 
-# 5. Open the app and sign in as "echo".
+# 5. Open the app.
 Start-Process http://localhost:8080
 ```
 
 `start-nginx.ps1` validates the config first, refuses to start if port 8080 is taken,
-and reloads instead of starting a second copy. `set-password.ps1` writes
-`deploy/.htpasswd` (gitignored) and reloads nginx. Without that file, nginx answers 500.
+and reloads instead of starting a second copy. With the login on, `set-password.ps1`
+writes `deploy/.htpasswd` (gitignored) and reloads nginx. Without that file, nginx answers 500.
 
 ## Everyday commands
 
@@ -83,7 +84,7 @@ public URL. The username is `echo`; the password is whatever you set:
 
 ```powershell
 .\deploy\set-password.ps1              # prompts, writes deploy/.htpasswd, reloads nginx
-.\deploy\set-password.ps1 -User dio  # different username
+.\deploy\set-password.ps1 -User demo   # different username
 ```
 
 Hashes are apr1 via OpenSSL (bundled with Git for Windows and `echo-env`); the script
