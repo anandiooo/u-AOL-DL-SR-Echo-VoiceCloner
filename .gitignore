@@ -1,4 +1,7 @@
-# Secrets and local settings
+# A leading / means "only in this folder". A trailing / means "folders only".
+# To see which rule ignores a file: git check-ignore -v <file>
+
+# ---- Secrets and local settings ----
 .env
 .env.*
 !.env.example
@@ -7,52 +10,40 @@
 .htpasswd
 *.pem
 *.key
-.claude/settings.local.json
+*.crt
+*.p12
+*.pfx
 
-# Web
-node_modules/
-dist/
-.vite/
-*.tsbuildinfo
-*.log
-
-# Public tunnel: the cloudflared program, and tunnel settings and credentials
+# Public tunnel: the cloudflared program, its settings and credentials
+.cloudflared/
 /deploy/bin/
 /deploy/tunnel.yml
 /deploy/*.json
-.cloudflared/
 
-# Python
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.ruff_cache/
-.pytest_cache/
-.ipynb_checkpoints/
-.coverage
-htmlcov/
-.mypy_cache/
-
-# Voice recordings, generated audio and job logs: never commit these
-api/tmp/
-api/data/
+# ---- User data: never commit recordings, generated audio or job logs ----
+/api/tmp/
+/api/data/
 *.wav
 *.mp3
 *.m4a
 *.webm
 *.flac
 *.ogg
+*.opus
+*.aac
+*.db
+*.sqlite
 *.sqlite3
+*.sqlite3-*
 
-# Model weights, datasets and training output (too large for git)
-checkpoints/
-/models/pretrained/
+# ---- Models, datasets and training output: too large for git ----
+/data/
+/datasets/
+/checkpoints/
 /models/archive/
-*.zip
-*.rar
-*.7z
-*.tar.gz
+/models/pretrained/
+/models/**/data/
+/models/**/datasets/
 *.pt
 *.pth
 *.ckpt
@@ -61,24 +52,67 @@ checkpoints/
 *.bin
 *.h5
 *.pkl
-/data/
-/datasets/
-/models/**/data/
-/models/**/datasets/
-runs/
-wandb/
 *.npy
 *.npz
+*.parquet
+runs/
+wandb/
 
-# OS and editor
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---- Web ----
+node_modules/
+/web/dist/
+/web/coverage/
+.vite/
+.eslintcache
+*.tsbuildinfo
+*.local
+
+# ---- Logs and temporary files ----
+*.log
+*.tmp
+*.bak
+
+# ---- Operating system and editor ----
 .DS_Store
 Thumbs.db
 desktop.ini
-.vscode/
 .idea/
+.vscode/
 *.swp
+*~
 
-# Course documents and Office temporary files: keep them on your computer
+# ---- AI assistant: personal settings and worktrees ----
+.claude/settings.local.json
+.claude/worktrees/
+
+# ---- Private documents: keep them on your computer ----
 *.doc
 *.docx
+*.ppt
+*.pptx
+*.xls
+*.xlsx
 ~$*
+/*.pdf
+/*-screenshots/
