@@ -1,0 +1,9 @@
+{
+  "clips": 100,
+  "speakers": 29,
+  "words": 2267,
+  "wer_percent": 3.09,
+  "clips_without_errors": 58,
+  "worst_clip_wer_percent": 23.1,
+  "clips_with_clipping": 0
+}

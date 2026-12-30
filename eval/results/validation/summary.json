@@ -1,0 +1,30 @@
+{
+  "echo-v2": {
+    "val": {
+      "clips": 332,
+      "mel_loss": 0.2385,
+      "mel_l1": 0.4677,
+      "mcd_db": 24.19
+    },
+    "train": {
+      "clips": 332,
+      "mel_loss": 0.2189,
+      "mel_l1": 0.4313,
+      "mcd_db": 22.087
+    }
+  },
+  "echo-v3": {
+    "val": {
+      "clips": 332,
+      "mel_loss": 0.2578,
+      "mel_l1": 0.5068,
+      "mcd_db": 25.989
+    },
+    "train": {
+      "clips": 332,
+      "mel_loss": 0.2402,
+      "mel_l1": 0.4744,
+      "mcd_db": 23.956
+    }
+  }
+}

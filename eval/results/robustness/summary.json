@@ -1,0 +1,68 @@
+{
+  "model": "echo-v3",
+  "gpu_memory_peak": {
+    "allocated_gb": 2.43,
+    "reserved_gb": 3.29,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "speakers": 40,
+  "results": 480,
+  "conditions": {
+    "clean_30s": {
+      "secs": {
+        "mean": 0.301,
+        "minus_clean_30s": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "mcd": {
+        "mean": 4.927,
+        "minus_clean_30s": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "clean_5s": {
+      "secs": {
+        "mean": 0.274,
+        "minus_clean_30s": -0.027,
+        "low": -0.038,
+        "high": -0.017
+      },
+      "mcd": {
+        "mean": 4.966,
+        "minus_clean_30s": 0.039,
+        "low": -0.021,
+        "high": 0.102
+      }
+    },
+    "cafe_10db": {
+      "secs": {
+        "mean": 0.295,
+        "minus_clean_30s": -0.007,
+        "low": -0.016,
+        "high": 0.003
+      },
+      "mcd": {
+        "mean": 4.981,
+        "minus_clean_30s": 0.055,
+        "low": 0.011,
+        "high": 0.103
+      }
+    },
+    "phone_line": {
+      "secs": {
+        "mean": 0.265,
+        "minus_clean_30s": -0.036,
+        "low": -0.053,
+        "high": -0.02
+      },
+      "mcd": {
+        "mean": 5.047,
+        "minus_clean_30s": 0.12,
+        "low": 0.067,
+        "high": 0.177
+      }
+    }
+  }
+}

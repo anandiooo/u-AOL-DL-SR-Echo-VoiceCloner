@@ -1,0 +1,14 @@
+{
+  "echo-v0": {
+    "pairs": 15,
+    "to_target": 0.3507,
+    "to_source": 0.2857,
+    "closer_to_target": 8
+  },
+  "echo-v1": {
+    "pairs": 15,
+    "to_target": 0.2176,
+    "to_source": 0.2367,
+    "closer_to_target": 6
+  }
+}

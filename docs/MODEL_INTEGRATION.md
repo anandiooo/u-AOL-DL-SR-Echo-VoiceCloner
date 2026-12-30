@@ -4,13 +4,13 @@
 
 | In the app | Id in `jobs.csv` | Code | What it is |
 |---|---|---|---|
-| Qwen3-TTS 0.6B, default | `qwen3tts` | `models/qwen3tts/` | Ready-made voice cloner (0.6B Base), **not trained by us** |
+| Qwen3-TTS 0.6B | `qwen3tts` | `models/qwen3tts/` | Ready-made voice cloner (0.6B Base), **not trained by us** |
 | Qwen3-TTS 1.7B | `qwen3tts-1.7b` | `models/qwen3tts/` | The same, larger (1.7B Base), **not trained by us** |
 | kNN-VC | `knnvc` | `models/knnvc/` | Ready-made voice converter, **not trained by us** |
 | echo-v0 (ours) | `echo-v0` | `models/echo/` | HuBERT and our own voice encoder. Stage 1 (40 epochs), then stage 2 (20 epochs), up to 500 steps each |
 | echo-v1 (ours) | `echo-v1` | `models/echo/` | Same design as echo-v0, trained for only 3,200 steps on a CPU |
 | echo-v2 (ours) | `echo-v2` | `models/echo/` | XLS-R and ready-made ECAPA, trained with matched pairs, 30,000 steps |
-| echo-v3 (ours) | `echo-v3` | `models/echo/` | Same as echo-v2, but with a stronger GAN loss (weight 1.0 instead of 0.125) |
+| echo-v3 (ours), default | `echo-v3` | `models/echo/` | Same as echo-v2, but with a stronger GAN loss (weight 1.0 instead of 0.125) |
 
 The numbers are names, not dates: echo-v1 was trained on 9 December 2026, one day before echo-v0.
 
@@ -48,18 +48,28 @@ Measured on 2026-12-12 on an RTX 4060 Laptop. Similarity is scored by two speake
 
 These are not the 14 sentences of the table above, so do not mix the two. The 14 sentences, wrong words and speed have not been measured again: [fill].
 
-**Voice conversion only.** The 15 pairs in `models/archive/echo-v0/eval_stage2`, from real speech instead of Kokoro, scored by ResNet:
+**Voice conversion only.** The 15 pairs in `models/archive/echo-v0/eval_stage2`, from real speech instead of Kokoro, scored by ResNet. `python eval/conversion_pairs.py` scores the saved audio of echo-v0 and echo-v1:
 
 | Audio | Target voice ↑ | Source voice ↓ | Closer to the target |
 |---|---|---|---|
 | echo-v2 | 0.24 | 0.38 | 1 of 15 |
 | echo-v3 | 0.28 | 0.39 | 4 of 15 |
 | echo-v0, its own saved audio | 0.35 | 0.29 | 8 of 15 |
+| echo-v1, its own saved audio | 0.22 | 0.24 | 6 of 15 |
 | kNN-VC | 0.61 | 0.17 | 15 of 15 |
 
 Two clips of the same person score 0.64 on average, and clips of different people 0.13. These are small tests. All speakers in the 15 pairs are in the test split of the training code, so our models never heard them in training.
 
 Echo-v2 and echo-v3 were measured again after the fix (before: 7 and 6 of 15). From real speech they now keep more of the original voice. The app always starts from Kokoro, so the 25 results above say more about the app.
+
+**Validation loss.** The training code of echo-v2 and echo-v3 did not measure it, so `eval/validation_loss.py` did on 2026-12-30, with the final checkpoints and the mel loss of training. The models rebuilt real speech (no Kokoro) with the voice from another clip of the same speaker:
+
+| Model | 332 validation clips (13 speakers) | 332 training clips (26 speakers) | Difference (95% interval, by speaker) |
+|---|---|---|---|
+| echo-v2 | 0.2385 | 0.2189 | 0.0196 (0.009 to 0.032) |
+| echo-v3 | 0.2578 | 0.2402 | 0.0176 (0.006 to 0.032) |
+
+So new speakers are 7–9% harder: mild overfitting. Only the last checkpoints exist, so there is no curve. Do not compare these with the training log, where half of the inputs are Kokoro speech, or with the validation numbers of echo-v0 and echo-v1, which use another formula.
 
 **Sample length.** The app takes 20 to 30 s. **20 s is a design choice, not a measured optimum:** nothing under 30 s has been scored. Reasons: Qwen3-TTS copies details from at most the first 15 s, and MCD keeps back the last 7–10 s. More than 30 s gives little or nothing. Measured on 2026-12-14: 8 LibriSpeech speakers, 3 sentences each, one run, scored by ResNet against another clip of that speaker. In brackets: how many of the 8 speakers scored higher than with 30 s.
 
@@ -72,11 +82,11 @@ Echo-v2 and echo-v3 were measured again after the fix (before: 7 and 6 of 15). F
 | echo-v2 | 0.210 | 0.209 (3) | 0.210 (3) | 0.225 (5) |
 | echo-v3 | 0.263 | 0.262 (4) | 0.270 (7) | 0.271 (4) |
 
-The gains are small (0.03 at most), and the default model has none. echo-v1 was not measured. Highest GPU memory in this test: 6.9 GB, for Qwen3-TTS 1.7B.
+The gains are small (0.03 at most), and Qwen3-TTS 0.6B has none. echo-v1 was not measured. Highest GPU memory in this test: 6.9 GB, for Qwen3-TTS 1.7B.
 
 ## How our models are connected
 
-All four use the same generator. The code is in `models/echo/model.py`: `EchoModel` for echo-v2 and echo-v3, `EarlyEchoModel` for echo-v0 and echo-v1. echo-v0 and echo-v1 have not been scored in the tests above with this code: [fill].
+All four use the same generator. The code is in `models/echo/model.py`: `EchoModel` for echo-v2 and echo-v3, `EarlyEchoModel` for echo-v0 and echo-v1. echo-v0 and echo-v1 have not been scored from Kokoro with this code: [fill].
 
 The generator, its inputs and the training settings come from the training code: https://github.com/reygish/voice-over-gan (read at commit `4e05ccb`). Echo-v2 is its `step3`, echo-v3 its `step3b`.
 
@@ -108,7 +118,7 @@ Compared with echo-v2, echo-v3 is closer to the target in 3.8 percentage points 
 
 | | |
 |---|---|
-| Data | LibriTTS `train-clean-100`. Training 213 speakers (7,836 clips), validation 13 (332), test 13 (416). No speaker is in two groups |
+| Data | LibriTTS-R `train-clean-100` (the restored version: the team's archive has the same audio as `mythicinfinity/libritts_r`, checked on 3 clips). Training 213 speakers (7,836 clips), validation 13 (332), test 13 (416). No speaker is in two groups |
 | Two kinds of examples | Rebuild a real recording, or turn Kokoro reading the same sentence into that speaker (a matched pair) |
 | Matched pairs | Lined up in time with DTW. Dropped if one is more than 1.5 times as long as the other, or if it is among the 5% that line up worst. Chosen half of the time when there is a usable pair. In the log of echo-v3, 46% of the last examples were pairs |
 | Voice embedding | From another recording of the same speaker, so it cannot give away the answer |
@@ -116,14 +126,14 @@ Compared with echo-v2, echo-v3 is closer to the target in 3.8 percentage points 
 | Losses (weight) | Mel (10), cepstral (5), change over time (2), feature matching (2), frequency bands (1), voiced or not (0.5), adversarial (0.125 for echo-v2, 1.0 for echo-v3) |
 | GAN | Relativistic least-squares loss. Four discriminators: all 80 bands, 0–24, 24–56 and 56–80 |
 | Settings | 30,000 steps, batch 32, 172 frames (2 s), AdamW, learning rate 0.0004 (generator) and 0.0002 (discriminator), both down to 0.00002, seed 42 |
-| Time | Echo-v3: 203 minutes on Colab. Echo-v2: [fill] |
+| Time | Echo-v3: 203 minutes on a Colab T4. Echo-v2: about 70 minutes on a Colab L4, an estimate. Its checkpoint has no time, but the team's screenshots show that training had not started on 12 December around 17:31 WIB, and `final.pt` was saved at 18:39 WIB |
 | XLS-R layer | 15, chosen from 6, 9, 12 and 15 on the validation speakers |
 
-Cancelled in the notebook: training without the GAN (`step4`) and with HuBERT instead of XLS-R. `step2` is echo-v2 without matched pairs; its results are not in the notebook.
+Cancelled in the notebook: training without the GAN (`step4`) and with HuBERT instead of XLS-R. `step2` is echo-v2 without matched pairs; its results are not in the notebook. On the validation speakers it reached a win rate of 9.2% (team screenshot of 11 December).
 
 ## Qwen3-TTS setup
 
-It is the default because it copies voices far better than our model, and gets fewer words wrong than kNN-VC. In `models/qwen3tts/model.py`:
+It was the default until 2026-12-30, because it copies voices far better than our model, and gets fewer words wrong than kNN-VC. In `models/qwen3tts/model.py`:
 
 - The voice embedding comes from the whole recording. The model also continues from the first 15 s at most, which needs the words said there, so Whisper writes them down. Using only the embedding scored about the same, but its pitch was further from the real voice (1.7 against 1.2 semitones).
 - There are two sizes. Measured on 2026-12-14 on the RTX 4060 Laptop: 10 LibriSpeech speakers, 3 sentences each, one run, compared by ResNet with a real clip the model was not given. Wrong words are counted by Whisper small.en. Do not mix these with the tables above: other speakers and sentences.
@@ -133,13 +143,13 @@ It is the default because it copies voices far better than our model, and gets f
   | 0.6B | 0.657 | 0.2% | 0.46 | 4.2 GB |
   | 1.7B | 0.659 | 0.0% | 0.56 | 5.9 GB |
 
-  No real difference in quality in this small test, so 0.6B stays the default: it is faster and leaves more room on an 8 GB card. The memory does not include Whisper small.en, which follows the reading.
+  No real difference in quality in this small test, so 0.6B is the better choice of the two: it is faster and leaves more room on an 8 GB card. The memory does not include Whisper small.en, which follows the reading.
 - It runs through `faster-qwen3-tts`: same weights, about 10 times faster here than the official `qwen-tts` package (2 s against 20 s for a 4 s sentence). It only works on an NVIDIA GPU. Do not install `qwen-tts` next to it.
 - `transformers` is pinned to 5.15.1, because 5.24 breaks the package above.
 - Every run sounds slightly different, because the model samples at random.
 - With noise added to the reference (10 dB), its similarity drops from 0.57 to 0.39 (ECAPA).
 
-The brief wants the app to run the model we trained. Before handing in, move `is_default=True` to one of our models in `models/registry.py`.
+The brief wants the app to run the model we trained, so echo-v3 has been the default (`is_default=True` in `models/registry.py`) since 2026-12-30.
 
 ## Steps
 
