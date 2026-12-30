@@ -16,7 +16,7 @@ Record your voice once; after that, type the narration and hear it in your own v
 ## User flow (web)
 Home is one page. Its "studio card" holds a vertical 3-step stepper: ① Your voice → ② Your words → ③ Listen. One step is open at a time, and finished steps collapse to a one-line summary. There are no separate Loading or Result pages.
 
-1. **Hero:** explains echo, with three facts: 20–30 s sample, English only, sample deleted after use.
+1. **Hero:** explains echo in one sentence, with a link to "What is echo?".
 2. **① Your voice:** read the passage out loud and record it, or upload a file. 20 to 30 seconds; recording stops by itself at 30. The backend checks duration and noise → "Sounds clear" or an error. Afterwards: play it back or "Re-record".
 3. **② Your words:** type English text (max 500 characters) or start from a sample sentence, choose a model, "Make it speak". Opens when ① is done.
 4. **③ Listen, generating:** the waveform grows as audio is generated, with the four real pipeline stages and their timings. Cancel.

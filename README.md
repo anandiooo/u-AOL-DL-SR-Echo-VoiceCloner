@@ -7,7 +7,7 @@ It is the final project for Campus **Deep Learning** and **Speech Recognition**.
 
 **Why:** manual voice-over eats up lecturers' time: every new or changed topic means recording, redoing mistakes, editing and uploading. With echo, they just type the narration and hear it in their own voice. See the [product brief](docs/PRODUCT.md).
 
-> **Status:** echo runs a temporary voice model until the final one is ready. The default is Qwen3-TTS 0.6B Base, a ready-made voice cloner we did not train. Our own models are in the list too, but they do not copy voices well yet. See [model integration](docs/MODEL_INTEGRATION.md).
+> **Status:** the default voice model is echo-v3, which we trained ourselves. It does not copy voices well yet. Two ready-made voice cloners we did not train, Qwen3-TTS and kNN-VC, are in the list too and copy voices better. See [model integration](docs/MODEL_INTEGRATION.md).
 
 ## Features
 
@@ -39,9 +39,9 @@ npm install
 cd ..
 ```
 
-The first recording downloads Whisper small.en (about 1 GB). The first generation downloads the ready-made models (about 3 GB, and 4.5 GB more for Qwen3-TTS 1.7B), so it needs internet and takes longer. The default model needs an NVIDIA GPU. A "SoX could not be found" message in the API terminal is harmless.
+The first API start downloads Whisper small.en (about 1 GB) in the background. The first generation downloads the ready-made models (about 3 GB, and 4.5 GB more for Qwen3-TTS 1.7B), so it needs internet and takes longer. Qwen3-TTS needs an NVIDIA GPU. A "SoX could not be found" message in the API terminal is harmless.
 
-Already installed echo before? Run `pip install -r api\requirements.txt` again in `echo-env`, because the default model needs new packages. To try our own models too, ask the team for the weights and put them in `models/echo-v0/` to `models/echo-v3/`: one `final.pt` in each, plus `speaker_encoder.pt` for v0 and v1. They are not in git.
+Already installed echo before? Run `pip install -r api\requirements.txt` again in `echo-env`, because Qwen3-TTS needs new packages. Our own models, including the default echo-v3, need weights that are not in the download: ask the team for them and put them in `models/echo-v0/` to `models/echo-v3/`: one `final.pt` in each, plus `speaker_encoder.pt` for v0 and v1. They are not in git.
 
 **Use it without internet (once, while online)**
 
@@ -108,14 +108,14 @@ cd api
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-**3. Terminal 2 — set the login, then start nginx**, from the project folder:
+**3. Terminal 2 — start nginx** (the login is off, so `set-password.ps1` is optional), from the project folder:
 
 ```powershell
 .\deploy\set-password.ps1
 .\deploy\start-nginx.ps1
 ```
 
-Open http://localhost:8080 and sign in as `echo` with the password you just set. nginx serves the app and forwards `/api/*` to FastAPI, so there is one origin and no CORS setup.
+Open http://localhost:8080. nginx serves the app and forwards `/api/*` to FastAPI, so there is one origin and no CORS setup.
 
 | Command | What it does |
 |---|---|
@@ -140,7 +140,7 @@ It prints a public HTTPS address such as `https://waves-ratios-reactions-done.tr
 - Anyone with the link can upload audio and queue jobs on your GPU. Share it with the team or lecturer only, and stop the tunnel when the demo ends.
 - Free quick tunnels have no uptime guarantee. For a fixed address you need a domain (named Cloudflare Tunnel or ngrok reserved domain). Without one, start the tunnel before the demo and leave it running: the URL only changes when you restart it.
 
-**Login.** nginx asks for a username and password before serving anything, on localhost and on the public URL alike. The user is `echo`; set or change the password with:
+**Login (off since 2026-12-30).** Anyone with the URL can use echo. To turn the login on, uncomment the two `auth_basic` lines in `deploy/nginx.conf`. When it is on, nginx asks for a username and password before serving anything, on localhost and on the public URL alike. The user is `echo`; set or change the password with:
 
 ```powershell
 .\deploy\set-password.ps1

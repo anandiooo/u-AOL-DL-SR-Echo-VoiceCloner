@@ -49,7 +49,6 @@ ENTRIES = {
             "Qwen3-TTS 0.6B",
             lambda: _qwen3tts("0.6B"),
             "Qwen3-TTS-12Hz-0.6B-Base (ready-made)",
-            is_default=True,
         ),
         Entry(
             "qwen3tts-1.7b",
@@ -62,7 +61,13 @@ ENTRIES = {
         Entry("echo-v0", "echo-v0 (ours)", lambda: _early_echo("echo-v0"), "echo-v0/final.pt"),
         Entry("echo-v1", "echo-v1 (ours)", lambda: _early_echo("echo-v1"), "echo-v1/final.pt"),
         Entry("echo-v2", "echo-v2 (ours)", lambda: _echo("echo-v2"), "echo-v2/final.pt"),
-        Entry("echo-v3", "echo-v3 (ours)", lambda: _echo("echo-v3"), "echo-v3/final.pt"),
+        Entry(
+            "echo-v3",
+            "echo-v3 (ours)",
+            lambda: _echo("echo-v3"),
+            "echo-v3/final.pt",
+            is_default=True,
+        ),
     ]
 }
 

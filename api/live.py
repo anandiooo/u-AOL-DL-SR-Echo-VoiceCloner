@@ -25,6 +25,21 @@ IDLE_S = 0.03  # wait between looks at the inbox
 GPU_WAIT_S = 4
 SILENT_CLIENT_S = 15  # the browser sends audio all the time, also when nobody talks
 
+_warm = asyncio.Event()  # not set only while warm_up runs
+_warm.set()
+
+
+async def warm_up(gpu: asyncio.Lock) -> None:
+    """Load the speech recognition when the API starts, so the first recording does not wait."""
+    _warm.clear()
+    try:
+        async with gpu:
+            await asyncio.to_thread(asr.load)
+    except Exception:  # the API works without it, and the next recording tries again
+        log.exception("Could not load the speech recognition at startup")
+    finally:
+        _warm.set()
+
 
 def same_site(ws: WebSocket) -> bool:
     """CORS does not cover WebSockets, so check here that our own page opened this one."""
@@ -163,6 +178,7 @@ async def transcribe(ws: WebSocket, gpu: asyncio.Lock) -> None:
         rate = start.get("sample_rate") if isinstance(start, dict) else None
         if not isinstance(rate, int) or rate not in SAMPLE_RATES:
             raise errors.bad_request()
+        await _warm.wait()  # it holds the GPU, but that is not "busy"
         try:
             # Wait a moment: the previous recording may still be closing.
             await asyncio.wait_for(gpu.acquire(), GPU_WAIT_S)

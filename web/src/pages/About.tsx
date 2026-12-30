@@ -141,8 +141,8 @@ export default function About() {
           ))}
         </div>
         <p className="max-w-intro">
-          The app also has two ready-made models we did not train: Qwen3-TTS, the default for now,
-          and kNN-VC. Both copy voices better than ours do.
+          The app also has two ready-made models we did not train: Qwen3-TTS and kNN-VC. Both copy
+          voices better than ours do.
         </p>
       </Section>
 

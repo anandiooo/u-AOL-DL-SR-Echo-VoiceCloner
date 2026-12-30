@@ -28,7 +28,11 @@ queue = JobQueue()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     storage.init()
-    tasks = [asyncio.create_task(queue.work()), asyncio.create_task(queue.clean_up())]
+    tasks = [
+        asyncio.create_task(live.warm_up(queue.gpu)),  # first, so it gets the GPU before any job
+        asyncio.create_task(queue.work()),
+        asyncio.create_task(queue.clean_up()),
+    ]
     yield
     for task in tasks:
         task.cancel()

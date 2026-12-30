@@ -42,7 +42,7 @@ export const readingScores = [
 /** 15 pairs, starting from a real recording, scored by ResNet. */
 export const conversionScores = [
   ['echo-v0', '0.35', '0.29', '8 of 15'],
-  ['echo-v1', NOT_YET, NOT_YET, NOT_YET],
+  ['echo-v1', '0.22', '0.24', '6 of 15'],
   ['echo-v2', '0.24', '0.38', '1 of 15'],
   ['echo-v3', '0.28', '0.39', '4 of 15'],
   ['kNN-VC (ready-made)', '0.61', '0.17', '15 of 15'],

@@ -3,11 +3,8 @@ import clock from '../assets/icon-clock.svg';
 import shield from '../assets/icon-shield.svg';
 import spark from '../assets/icon-spark.svg';
 import { Brand } from '../components/Brand';
-import { Chip } from '../components/Chip';
 import { TextLink } from '../components/TextLink';
 import { StudioCard } from '../studio/StudioCard';
-
-const facts = ['20–30 s sample', 'English only', 'Sample deleted after use'];
 
 const goodToKnow = [
   {
@@ -23,8 +20,7 @@ const goodToKnow = [
   {
     icon: spark,
     title: 'How does it work?',
-    // Figma says "our trained generator". Change this back when the default model is ours.
-    body: 'The model learns how you sound from your sample, then speaks your text in that voice.',
+    body: 'Our trained generator learns how you sound from your sample, then speaks your text in that voice.',
     link: true,
   },
 ];
@@ -47,11 +43,6 @@ export default function Home() {
               Learn more
             </TextLink>
           </p>
-          <div className="animate-rise-3 flex flex-wrap justify-center gap-8">
-            {facts.map((fact) => (
-              <Chip key={fact}>{fact}</Chip>
-            ))}
-          </div>
         </header>
         <StudioCard />
       </div>
