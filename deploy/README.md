@@ -74,6 +74,10 @@ land in `api/data/jobs.csv`.
 
 ## Login
 
+> **The login is off since 2026-12-30.** Anyone with the URL can use echo. To turn it back on, uncomment the two
+> `auth_basic` lines in `deploy/nginx.conf`, then run `.\deploy\set-password.ps1`. The rest of this
+> section, and the password steps elsewhere in this file, apply only when it is on.
+
 nginx protects everything with HTTP basic auth, including `localhost:8080` and the
 public URL. The username is `echo`; the password is whatever you set:
 
@@ -93,7 +97,7 @@ guarding. No extra package or service is needed.
 
 | Guard | Setting | Where |
 |---|---|---|
-| Login | one shared basic-auth user (`echo`) on the app and the API | `auth_basic` |
+| Login | off; optional shared basic-auth user (`echo`) on the app and the API | `auth_basic` |
 | Pages and assets | 20 r/s, burst 40, per client IP | `zone=page` |
 | API (polling, audio, ratings) | 5 r/s, burst 10, per client IP | `zone=api` |
 | Enroll and generate | 20 per minute, burst 3, per client IP | `zone=heavy` |
@@ -152,8 +156,7 @@ also works behind CGNAT. HTTPS is provided by Cloudflare, which the microphone r
 `Ctrl+C` closes the public URL.
 
 - The URL is random and changes on every run.
-- The nginx login still applies, so only people you give the password to can use it.
-  Share the password out of band, and close the tunnel when done.
+- The login is off, so anyone with the URL can use echo. Close the tunnel when done.
 - The laptop must stay awake. On AC power: `powercfg /change standby-timeout-ac 0`.
 - Free quick tunnels have no uptime guarantee.
 - `deploy/bin/cloudflared.exe` is gitignored. On another machine install it with

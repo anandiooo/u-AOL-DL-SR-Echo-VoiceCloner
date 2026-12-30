@@ -11,7 +11,7 @@ param(
     [ValidateSet('start', 'stop', 'reload', 'restart', 'test', 'status')]
     [string]$Action = 'start',
 
-    [string]$NginxHome = 'C:\nginx'
+    [string]$NginxHome = 'C:\Users\dio\nginx'
 )
 
 $ErrorActionPreference = 'Stop'
