@@ -19,6 +19,8 @@
 /deploy/bin/
 /deploy/tunnel.yml
 /deploy/*.json
+# The project path on this PC, written by deploy/start-nginx.ps1
+/deploy/root.conf
 
 # ---- User data: never commit recordings, generated audio or job logs ----
 /api/tmp/

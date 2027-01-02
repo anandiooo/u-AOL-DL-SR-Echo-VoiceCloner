@@ -73,7 +73,7 @@ The first start downloads Whisper (about 1 GB). The first generation downloads t
 - The API must be running whenever you use the app.
 - **Offline:** the script downloads every model and tests it without a connection. Restart the API when it says "Ready". To go online again, delete `models/pretrained/offline-ready`.
 - **Phone:** accept the certificate warning once. Browsers only allow the microphone over HTTPS or on localhost.
-- **nginx:** install it once and set the project path in `deploy/nginx.conf`. The [deployment guide](deploy/README.md) shows how, and covers the login, rate limits and a fixed address.
+- **nginx:** install it once. The [deployment guide](deploy/README.md) shows how, and covers the login, rate limits and a fixed address.
 - **Online:** the login is off by default, so anyone with the link can use your GPU. Close the tunnel when you are done.
 
 ### Troubleshooting

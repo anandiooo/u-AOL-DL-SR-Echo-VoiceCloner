@@ -15,7 +15,6 @@ browser :8080
 - nginx for Windows: <https://nginx.org/en/download.html> (stable zip). Extract it to
   a folder named `nginx` in your home folder, so `$HOME\nginx\nginx.exe` exists. Another
   location works: pass `-NginxHome`.
-- The path of this project in `nginx.conf`: change the `root` line to your own `web/dist` folder.
 - Node 22.12+ and the usual `web/` dependencies.
 - The `echo-env` conda env, ready to run the API.
 
@@ -117,12 +116,13 @@ checked before the login, so an unauthenticated flood is stopped too.
 Keep uvicorn on `--host 127.0.0.1` (as in "First run"). Anything that reaches
 `:8000` directly skips every guard above.
 
-Two extra files sit next to `nginx.conf`:
+Three extra files sit next to `nginx.conf`:
 
 - `security-headers.conf` — headers every response carries. Included at the server
   level and again in `/assets/` and `/index.html`, because nginx drops inherited
   `add_header` lines once a location adds its own.
 - `api-proxy.conf` — proxy settings shared by the three `/api/` locations.
+- `root.conf` — the full path of `web/dist` on your PC. `start-nginx.ps1` writes it, and Git ignores it.
 
 ### Behind the tunnel
 
@@ -138,8 +138,7 @@ from anywhere but the tunnel is ignored.
 - Job polling is about one request per second. Keep `zone=api` above that.
 - The CSP allows nothing from other sites: the fonts are in the build. A new external
   asset needs its origin added in `security-headers.conf`, or the browser blocks it.
-- If you move the repo folder, update `root`. It is the only absolute project path. A
-  wrong one does not fail: nginx quietly serves the old folder's build.
+- If you move the repo folder, run `start-nginx.ps1` again. It writes the new path to `root.conf`.
 - Basic auth has no lockout. Use a long password, share it out of band, and close
   the tunnel when the demo is over.
 

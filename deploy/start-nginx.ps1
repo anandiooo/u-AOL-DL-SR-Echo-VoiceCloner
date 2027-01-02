@@ -31,6 +31,9 @@ if (-not (Test-Path $conf)) {
 # nginx wants a trailing slash on the prefix.
 $prefix = (Resolve-Path -LiteralPath $NginxHome).Path.TrimEnd('\') + '/'
 
+# nginx.conf includes this, so a moved or renamed project folder keeps working.
+[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'root.conf'), "root `"$($dist -replace '\\', '/')`";`n")
+
 function Invoke-Nginx([string[]]$Arguments) {
     & $exe '-p' $prefix '-c' $conf @Arguments
     if ($LASTEXITCODE -ne 0) {
