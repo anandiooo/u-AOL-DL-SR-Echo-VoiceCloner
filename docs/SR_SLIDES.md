@@ -9,7 +9,7 @@ This doc holds all slide content for the project: a project overview, the Deep L
 | | |
 |---|---|
 | What | echo, a zero-shot AI voice cloner. Record 20–30 s of your voice, type English text, hear it in your own voice. No training per person |
-| Courses | Deep Learning and Speech Recognition, Campus, class LD01, Group 5, team of 5 |
+| Courses | Deep Learning and Speech Recognition, class LD01, Group 5, team of 5 |
 | Who it is for | Lecturers who make recorded lectures. Example person: Bu Rina (an assumption until the interviews are done, see Part B 02) |
 | Flow in the app | 1. Read a passage aloud; Whisper follows the words live and checks that you read it (the SR part). 2. Type up to 500 characters of English. 3. Listen, compare with your own voice, download WAV or MP3 |
 | DL part | Our own GAN voice converter (echo-v0 to echo-v3), trained on LibriTTS |
@@ -207,7 +207,7 @@ github.com/anandiooo/u-echo-SR_DL-AOL (scan untuk repo GitHub)
 
 # Part B: Speech Recognition deck
 
-Written on 2026-12-14 against `Form Submit Final Project.docx`. All numbers come from `eval/results/librispeech/`.
+Written on 2026-12-14 against the course's final project form (not in git). All numbers come from `eval/results/librispeech/`.
 
 **Changed later on 2026-12-14:** the live transcript page is gone. The same speech recognition now follows the user while they read the passage in step 1. The measurements below are still valid, because the recogniser did not change. 
 

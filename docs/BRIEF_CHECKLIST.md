@@ -1,6 +1,6 @@
-# Brief checklist — final project
+# Brief checklist — Deep Learning final project
 
-What the course brief asks for, and where we stand. Checked on 2026-12-12, and against the training code on 2026-12-13, against `Form Submit Final Project.docx` (not in git). Since 2026-12-13 the "What is echo?" page no longer follows the brief, so this material belongs in the report. Sections (§) are those of the old page: read it with `git show 1237dcb:web/src/pages/About.tsx`. Its data is in `docs/experiments.json`.
+What the course brief asks for, and where we stand. Checked on 2026-12-12, and against the training code on 2026-12-13, against the course's final project form (not in git). Since 2026-12-13 the "What is echo?" page no longer follows the brief, so this material belongs in the report. Sections (§) are those of the old page: read it with `git show 1237dcb:web/src/pages/About.tsx`. Its data is in `docs/experiments.json`.
 
 **Done** = finished · **Partly** = started, with gaps · **Missing** = not started
 

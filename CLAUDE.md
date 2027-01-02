@@ -1,7 +1,7 @@
 # echo — project guide for Claude Code
 
 echo is a zero-shot AI voice cloner. The user records 20–30 s of their voice, types English text, and hears it back in their own voice.
-Final project for Campus **Deep Learning** and **Speech Recognition**. Deadline: ~24 Dec 2026. Team of 5.
+Final project for two courses, **Deep Learning** and **Speech Recognition**. Deadline: ~24 Dec 2026. Team of 5.
 
 Read these before writing code:
 - `docs/PRODUCT.md` — case study, users, flows, scope
